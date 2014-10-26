@@ -6,5 +6,10 @@ This aims to be for CakePHP3.0+ versions.
 By default the custom finder only returns the virtual "distance" field.
 If you want all fields to be retrieved by default, use Query::autoFields(true) on top of your query settings:
 ```php
-return $this->find('all')->find('distance', $result)->where(...)->autoFields(true);
+return $this->find('all')->find('distance', $options)->where(...)->autoFields(true);
 ```
+
+### Migration guide from 2.x
+
+* Use the custom finder `Query::find('distance', $options)` instead of adding virtual fields.
+* The config option `before` is now `on`.
