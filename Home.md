@@ -10,6 +10,21 @@ return $this->find('all')->find('distance', $options)->where(...)->autoFields(tr
 ```
 
 ### Migration guide from 2.x
+* The behavior is now added inside `Table::initialize()`:
+
+	public function initialize(array $config) {
+		$this->belongsTo('Users');
+		$this->hasMany('Comments');
+
+		$this->addBehavior('Geo.Geocoder', [
+				'address' => [
+					'street', 'postal_code', 'city',
+				],
+				'override' => true,
+		]);
+
+		parent::initialize($config);
+	}
 
 * Use the custom finder `Query::find('distance', $options)` instead of adding virtual fields.
 * The config option `before` is now `on`.
