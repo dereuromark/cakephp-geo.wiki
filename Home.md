@@ -13,14 +13,10 @@ return $this->find('all')->find('distance', $options)->where(...)->autoFields(tr
 * The behavior is now added inside `Table::initialize()`:
   ```php
 	public function initialize(array $config) {
-		$this->belongsTo('Users');
-		$this->hasMany('Comments');
-
 		$this->addBehavior('Geo.Geocoder', [
 				'address' => [
 					'street', 'postal_code', 'city',
-				],
-				'override' => true,
+				]
 		]);
 
 		parent::initialize($config);
