@@ -1,9 +1,14 @@
-The Cake2.x documentation and a detailed article can be found at http://www.dereuromark.de/2012/06/12/geocoding-with-cakephp/
+## CakePHP version map
 
-This aims to be for CakePHP3.0+ versions.
+| IdeHelper plugin | CakePHP core | PHP min |
+|---|---|---|
+|1.x|3.x|PHP 5.6|
+|2.x (planned, cake4 branch)|4.x|PHP 7.2|
+
+The CakePHP 2.x documentation and a detailed article can be found at http://www.dereuromark.de/2012/06/12/geocoding-with-cakephp/
 
 ### Useful tips
-By default the custom finder only returns the virtual "distance" field.
+By default, the custom finder only returns the virtual "distance" field.
 If you want all fields to be retrieved by default, use Query::autoFields(true) on top of your query settings:
 ```php
 return $this->find('all')->find('distance', $options)->where(...)->autoFields(true);
