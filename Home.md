@@ -14,7 +14,7 @@ If you want all fields to be retrieved by default, use Query::autoFields(true) o
 return $this->find('all')->find('distance', $options)->where(...)->autoFields(true);
 ```
 
-### Migration guide from 2.x
+### Migration guide from CakePHP 2.x
 * The behavior is now added inside `Table::initialize()`:
   ```php
 	public function initialize(array $config) {
